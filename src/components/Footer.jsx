@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import { Phone, Globe, ArrowUp, ChevronRight, Plane } from 'lucide-react'
 import Logo from './Logo'
-import { SITE, telHref } from '../data/site'
 import { DESTINATIONS } from '../data/destinations'
 import { SERVICES } from '../data/services'
+import { Phone, Globe, Mail, MapPin, ArrowUp, ChevronRight, Plane } from 'lucide-react'
+import { SITE, MAPS_URL, telHref } from '../data/site'
 
 const P = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }
 const SOCIALS = {
@@ -115,7 +115,8 @@ export default function Footer() {
             {SITE.phones.map((p) => (
               <li key={p}><a href={telHref(p)} className="group inline-flex items-center gap-3 hover:text-gold"><span className="flex h-8 w-8 items-center justify-center rounded-full border border-gold/60 transition-colors group-hover:bg-gold group-hover:text-burgundy"><Phone size={14} aria-hidden="true" /></span>{p}</a></li>
             ))}
-            <li><a href={SITE.url} className="group inline-flex items-center gap-3 hover:text-gold"><span className="flex h-8 w-8 items-center justify-center rounded-full border border-gold/60 transition-colors group-hover:bg-gold group-hover:text-burgundy"><Globe size={14} aria-hidden="true" /></span>mireducationconsultants.com</a></li>
+            {SITE.email && <li><a href={`mailto:${SITE.email}`} className="group inline-flex items-center gap-3 break-all hover:text-gold"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/60 transition-colors group-hover:bg-gold group-hover:text-burgundy"><Mail size={14} aria-hidden="true" /></span>{SITE.email}</a></li>}
+            {SITE.address && <li><a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="group inline-flex items-start gap-3 hover:text-gold"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/60 transition-colors group-hover:bg-gold group-hover:text-burgundy"><MapPin size={14} aria-hidden="true" /></span><span>{SITE.address}<span className="block text-xs text-gold">Get directions</span></span></a></li>}
           </ul>
         </motion.div>
       </motion.div>

@@ -27,7 +27,7 @@ export default function About() {
             <p className="leading-relaxed">MIR Education &amp; Immigration Consultants helps students explore international education opportunities. From choosing a suitable destination to understanding admission requirements and preparing applications, our team provides guidance throughout the process.</p>
             <p className="mt-4 leading-relaxed">Requirements differ by university, country and applicant circumstances, so we focus on giving you accurate, personalized information.</p>
           </Reveal>
-          <Reveal delay={0.1}><SmartImage src={IMAGES.consult} alt="Student consultation" label="MIR consultation" className="aspect-[4/3] w-full rounded-2xl shadow-lg" /></Reveal>
+          <Reveal delay={0.1}><SmartImage src={IMAGES.consult} alt="Student consultation" label="MIR consultation" className="aspect-4/3 w-full rounded-2xl shadow-lg" /></Reveal>
         </div>
       </section>
       <section className="section bg-white">

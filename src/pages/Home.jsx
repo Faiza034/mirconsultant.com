@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
-import { Check, MapPin } from 'lucide-react'
+import { Check } from 'lucide-react'
+import { MapPin, UserCheck, FileCheck2, ClipboardCheck, Headset, Route, MessageCircle } from 'lucide-react'
+import { motion } from 'framer-motion'
 import Seo from '../components/Seo'
 import Hero from '../components/Hero'
 import Reveal from '../components/Reveal'
@@ -17,14 +19,22 @@ import { SERVICES } from '../data/services'
 import { TESTIMONIALS } from '../data/testimonials'
 import { OPPORTUNITIES } from '../data/opportunities'
 import { IMAGES } from '../data/site'
+import Marquee from '../components/Marquee'
 
-const BENEFITS = ['Personalized Student Guidance', 'Clear Admission Information', 'Application Documentation Support', 'Professional Consultation', 'Guidance Throughout Your Application Journey']
-
+const WHY = [
+  { icon: UserCheck, title: 'Personalized Student Guidance', desc: 'Advice shaped around your academic background and goals.' },
+  { icon: FileCheck2, title: 'Clear Admission Information', desc: 'Plain-language explanations of requirements, intakes and timelines.' },
+  { icon: ClipboardCheck, title: 'Application Documentation Support', desc: 'Checklists and help preparing your documents and forms.' },
+  { icon: Headset, title: 'Professional Consultation', desc: 'A one-to-one discussion with our team about your options.' },
+  { icon: Route, title: 'Guidance Throughout Your Journey', desc: 'Support from your first inquiry to your next-step planning.' },
+  { icon: MessageCircle, title: 'Easy to Reach', desc: 'Contact our team by phone or WhatsApp with your questions.' },
+]
 export default function Home() {
   return (
     <>
       <Seo title="MIR Education & Immigration Consultants | Study Abroad" description="Explore international study opportunities with MIR Education & Immigration Consultants. Get admission guidance, application support and international education consultation." path="/" />
       <Hero />
+      <Marquee />
 
       <section className="section" aria-labelledby="intro-h">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
@@ -39,7 +49,7 @@ export default function Home() {
           <Reveal delay={0.15}>
             <div className="relative">
               <div className="absolute -bottom-3 -right-3 h-full w-full rounded-2xl border border-gold" aria-hidden="true" />
-              <SmartImage src={IMAGES.about} alt="Students studying together" label="Student guidance" className="relative aspect-[4/3] w-full rounded-2xl shadow-lg" />
+              <SmartImage src={IMAGES.about} alt="Students studying together" label="Student guidance" className="relative aspect-4/3 w-full rounded-2xl shadow-lg" />
             </div>
           </Reveal>
         </div>
@@ -60,22 +70,19 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section bg-olive text-white" aria-labelledby="why-h">
-        <div className="container-x grid items-center gap-12 lg:grid-cols-2">
-          <Reveal>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold">Why Choose MIR?</p>
-            <h2 id="why-h" className="text-3xl !text-white sm:text-4xl">Your Journey Deserves the Right Guidance.</h2>
-            <div className="my-5 h-0.5 w-16 bg-gold" />
-            <p className="leading-relaxed text-white/85">Choosing the right educational path is an important decision. MIR aims to make your international education journey clearer through professional guidance and personalized support.</p>
-          </Reveal>
-          <ul className="space-y-4">
-            {BENEFITS.map((b, i) => (
-              <Reveal as="li" key={b} delay={i * 0.07} className="flex items-center gap-4 rounded-2xl border border-gold/60 bg-white/5 p-4">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold text-primary"><Check size={18} aria-hidden="true" /></span>
-                <span className="font-medium">{b}</span>
-              </Reveal>
+            <section className="section bg-olive text-white" aria-label="Why choose MIR">
+        <div className="container-x">
+          <SectionHeading light eyebrow="Why Choose MIR?" title="Your Journey Deserves the Right Guidance." desc="Choosing the right educational path is an important decision. MIR aims to make your international education journey clearer through professional guidance and personalized support." />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {WHY.map(({ icon: Icon, title, desc }, i) => (
+              <motion.article key={title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.5, delay: (i % 3) * 0.1 }} whileHover={{ y: -6 }}
+                className="group rounded-2xl border border-gold/60 bg-white/5 p-6 transition-colors hover:bg-white/10">
+                <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-gold bg-ivory text-olive transition-colors group-hover:bg-gold group-hover:text-primary"><Icon size={26} aria-hidden="true" /></span>
+                <h3 className="text-lg text-white!">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/80">{desc}</p>
+              </motion.article>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
