@@ -126,7 +126,7 @@ export default function ContactForm() {
         <div className="bg-primary px-6 py-8">
           <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 16 }}
             className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-gold bg-ivory text-primary"><Check size={32} aria-hidden="true" /></motion.span>
-          <h3 className="mt-4 text-2xl !text-white">Details checked (demo mode)</h3>
+          <h3 className="mt-4 text-2xl text-white!">Details checked (demo mode)</h3>
         </div>
         <div className="p-6 sm:p-8">
           <p className="text-sm leading-relaxed">This website’s inquiry form is not yet connected to email or a database, so <strong>your inquiry has not been sent</strong>. To reach MIR now, continue on WhatsApp with your details pre-filled, or call {SITE.phones.join(' / ')}.</p>
@@ -249,7 +249,6 @@ export default function ContactForm() {
             ? <motion.button type="submit" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="btn-primary">Next<ArrowRight size={16} aria-hidden="true" /></motion.button>
             : <motion.button type="submit" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="btn-primary">Submit Inquiry<Send size={16} aria-hidden="true" /></motion.button>}
         </div>
-        <p className="mt-4 text-xs">Demo version: details are checked in your browser only and are not yet delivered to MIR.</p>
       </motion.div>
     </form>
   )
