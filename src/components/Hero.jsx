@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Phone } from "lucide-react";
 import { SITE, telHref } from "../data/site";
@@ -117,34 +116,38 @@ export default function Hero() {
           initial="hidden"
           animate="show"
           transition={{ staggerChildren: 0.12 }}
-          className="max-w-xl rounded-2xl border border-gold bg-ivory/90 p-6 shadow-xl backdrop-blur-sm sm:p-9"
+          className="max-w-2xl rounded-3xl border border-gold bg-ivory/90 p-7 shadow-xl backdrop-blur-sm sm:p-12"
         >
           <motion.p
             variants={item}
-            className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary sm:text-xs"
+            className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary sm:text-sm"
           >
             Your International Education Journey Starts Here
           </motion.p>
           <motion.h1
             variants={item}
-            className="text-3xl leading-tight sm:text-5xl"
+            className="text-5xl leading-[1.15] sm:text-3xl lg:text-5xl"
           >
-            Your Dream. Your Future.{" "}
-            <span className="text-burgundy">Your Destination.</span>
+            <span className="block text-primary! lg:whitespace-nowrap">
+              Your Dream. Your Future.
+            </span>
+            <span className="block text-burgundy! lg:whitespace-nowrap">
+              Your Destination.
+            </span>
           </motion.h1>
           <motion.div
             variants={item}
-            className="my-4 h-1 w-16 rounded-full bg-gold"
+            className="my-6 h-1 w-20 rounded-full bg-gold"
           />
           <motion.p
             variants={item}
-            className="font-display text-lg italic text-primary sm:text-xl"
+            className="font-display text-xl italic text-primary sm:text-2xl"
           >
             Study Abroad with Confidence.
           </motion.p>
           <motion.div
             variants={item}
-            className="mt-3 flex flex-col gap-3 sm:flex-row"
+            className="mt-7 flex flex-col gap-3 sm:flex-row"
           >
             <a href={telHref(SITE.phones[0])} className="btn-gold">
               <Phone size={16} aria-hidden="true" />
@@ -160,7 +163,6 @@ export default function Hero() {
           </motion.div>
         </motion.div>
       </div>
-
       {n > 0 && slides[current].tag && (
         <span className="absolute bottom-14 right-5 hidden rounded-full border border-gold bg-ivory/90 px-4 py-1.5 text-sm font-semibold text-primary md:block">
           {slides[current].tag}

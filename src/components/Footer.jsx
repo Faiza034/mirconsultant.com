@@ -16,11 +16,13 @@ const SOCIALS = {
 }
 const ALWAYS_SHOWN = ['instagram', 'facebook', 'linkedin']
 const QUICK = [['Home', '/'], ['About Us', '/about'], ['Universities', '/universities'], ['Blog', '/blog'], ['Contact Us', '/contact']]
+const WEBSITE = 'mireducationconsultants.com'
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } }
 const col = { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } } }
-const heading = 'mb-5 font-display text-lg !text-gold after:mt-2 after:block after:h-0.5 after:w-8 after:bg-gold/60 after:content-[""]'
+const heading = 'mb-3 font-display text-lg !text-gold after:mt-2 after:block after:h-0.5 after:w-8 after:bg-gold/60 after:content-[""]'
 const linkCls = 'group inline-flex items-center gap-1 text-sm text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-gold'
+const iconCircle = 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/60 transition-colors group-hover:bg-gold group-hover:text-burgundy'
 
 function FooterLink({ to, children }) {
   return (
@@ -33,7 +35,7 @@ function FooterLink({ to, children }) {
 const rise = { hidden: { opacity: 0, scale: 0, y: 12 }, show: { opacity: 1, scale: 1, y: 0, transition: { type: 'spring', stiffness: 300, damping: 15 } } }
 const tip = { rest: { opacity: 0, y: 6 }, hover: { opacity: 1, y: 0 } }
 const btn = { rest: { y: 0, rotate: 0, scale: 1 }, hover: { y: -6, rotate: -8, scale: 1.12 } }
-const circle = 'relative flex h-12 w-12 items-center justify-center rounded-full border border-gold bg-white/5 text-white shadow-md transition-colors hover:bg-gold hover:text-burgundy focus-visible:bg-gold focus-visible:text-burgundy'
+const circle = 'relative flex h-11 w-11 items-center justify-center rounded-full border border-gold bg-white/5 text-white shadow-md transition-colors hover:bg-gold hover:text-burgundy focus-visible:bg-gold focus-visible:text-burgundy'
 
 // Round icon button with pulse ring, hover lift/tilt and a name tooltip. Without a URL it shows "Coming soon" when clicked.
 function SocialButton({ k, url, i, reduce }) {
@@ -76,28 +78,28 @@ export default function Footer() {
         className="pointer-events-none absolute -left-24 bottom-16 -z-10 h-56 w-56 rounded-full border border-gold/20" />
 
       {/* Flight band: plane glides along a dashed route */}
-      <div className="relative h-20 overflow-hidden" aria-hidden="true">
+      <div className="relative h-12 overflow-hidden" aria-hidden="true">
         <div className="absolute inset-x-0 top-1/2 border-t border-dashed border-white/25" />
         {reduce ? (
-          <Plane size={26} className="absolute left-[12%] top-1/2 -translate-y-1/2 rotate-45 text-gold" />
+          <Plane size={22} className="absolute left-[12%] top-1/2 -translate-y-1/2 rotate-45 text-gold" />
         ) : (
           <motion.div className="absolute top-1/2 flex items-center" initial={{ left: '-18%' }} animate={{ left: '108%' }}
             transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}>
             <span className="mr-1 h-px w-24 bg-linear-to-r from-transparent to-gold sm:w-40" />
-            <motion.span animate={{ y: [-14, 10, -14], rotate: [38, 52, 38] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }} className="block">
-              <Plane size={30} className="text-gold drop-shadow" />
+            <motion.span animate={{ y: [-8, 6, -8], rotate: [38, 52, 38] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }} className="block">
+              <Plane size={24} className="text-gold drop-shadow" />
             </motion.span>
           </motion.div>
         )}
       </div>
 
-      <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }} className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+      <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }} className="container-x grid gap-8 py-8 sm:grid-cols-2 lg:grid-cols-4">
         <motion.div variants={col}>
           <Logo light />
-          <p className="mt-4 text-sm leading-relaxed text-white/80">Personalized guidance on international study options, admissions and applications.</p>
+          <p className="mt-3 text-sm leading-relaxed text-white/80">Personalized guidance on international study options, admissions and applications.</p>
           {socials.length > 0 && (
-            <div className="mt-6">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-gold">Follow Us</p>
+            <div className="mt-4">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold">Follow Us</p>
               <motion.ul variants={{ hidden: {}, show: { transition: { staggerChildren: 0.14, delayChildren: 0.4 } } }} className="flex flex-nowrap items-center gap-4">
                 {socials.map(([k, url], i) => <SocialButton key={k} k={k} url={url} i={i} reduce={reduce} />)}
               </motion.ul>
@@ -105,27 +107,66 @@ export default function Footer() {
           )}
         </motion.div>
 
-        <motion.nav variants={col} aria-label="Quick links"><h2 className={heading}>Quick Links</h2><ul className="space-y-3">{QUICK.map(([t, to]) => <li key={to}><FooterLink to={to}>{t}</FooterLink></li>)}</ul></motion.nav>
-        <motion.nav variants={col} aria-label="Study destinations"><h2 className={heading}>Study Destinations</h2><ul className="space-y-3">{DESTINATIONS.map((d) => <li key={d.slug}><FooterLink to={`/destinations/${d.slug}`}>{d.name}</FooterLink></li>)}</ul></motion.nav>
+        <motion.nav variants={col} aria-label="Quick links">
+          <h2 className={heading}>Quick Links</h2>
+          <ul className="space-y-2">{QUICK.map(([t, to]) => <li key={to}><FooterLink to={to}>{t}</FooterLink></li>)}</ul>
+        </motion.nav>
 
-        <motion.div variants={col}>
+        <motion.nav variants={col} aria-label="Study destinations">
+          <h2 className={heading}>Study Destinations</h2>
+          <ul className="space-y-2">{DESTINATIONS.map((d) => <li key={d.slug}><FooterLink to={`/destinations/${d.slug}`}>{d.name}</FooterLink></li>)}</ul>
+        </motion.nav>
+
+        <motion.nav variants={col} aria-label="Our services">
           <h2 className={heading}>Our Services</h2>
-          <ul className="mb-6 space-y-3">{SERVICES.map((s) => <li key={s.slug}><FooterLink to="/services">{s.title}</FooterLink></li>)}</ul>
-          <ul className="space-y-3 text-sm text-white/80">
-            {SITE.phones.map((p) => (
-              <li key={p}><a href={telHref(p)} className="group inline-flex items-center gap-3 hover:text-gold"><span className="flex h-8 w-8 items-center justify-center rounded-full border border-gold/60 transition-colors group-hover:bg-gold group-hover:text-burgundy"><Phone size={14} aria-hidden="true" /></span>{p}</a></li>
-            ))}
-            {SITE.email && <li><a href={`mailto:${SITE.email}`} className="group inline-flex items-center gap-3 break-all hover:text-gold"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/60 transition-colors group-hover:bg-gold group-hover:text-burgundy"><Mail size={14} aria-hidden="true" /></span>{SITE.email}</a></li>}
-            {SITE.address && <li><a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="group inline-flex items-start gap-3 hover:text-gold"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/60 transition-colors group-hover:bg-gold group-hover:text-burgundy"><MapPin size={14} aria-hidden="true" /></span><span>{SITE.address}<span className="block text-xs text-gold">Get directions</span></span></a></li>}
-          </ul>
-        </motion.div>
+          <ul className="space-y-2">{SERVICES.map((s) => <li key={s.slug}><FooterLink to={`/services/${s.slug}`}>{s.title}</FooterLink></li>)}</ul>
+        </motion.nav>
       </motion.div>
 
+      {/* Contact details: all in ONE line */}
+      <div className="border-t border-gold/30">
+        <ul className="container-x flex flex-wrap items-center justify-center gap-x-6 gap-y-3 py-4 text-sm text-white/80 lg:justify-between">
+          {SITE.phones.length > 0 && (
+            <li className="flex items-center gap-3">
+              <span className={iconCircle}><Phone size={14} aria-hidden="true" /></span>
+              <span className="flex items-center gap-2 whitespace-nowrap">
+                {SITE.phones.map((p, i) => (
+                  <span key={p} className="inline-flex items-center gap-2">
+                    {i > 0 && <span className="text-gold/60" aria-hidden="true">|</span>}
+                    <a href={telHref(p)} className="hover:text-gold">{p}</a>
+                  </span>
+                ))}
+              </span>
+            </li>
+          )}
+          <li>
+            <a href={`https://${WEBSITE}`} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-3 whitespace-nowrap hover:text-gold">
+              <span className={iconCircle}><Globe size={14} aria-hidden="true" /></span>{WEBSITE}
+            </a>
+          </li>
+          {SITE.email && (
+            <li>
+              <a href={`mailto:${SITE.email}`} className="group inline-flex items-center gap-3 whitespace-nowrap hover:text-gold">
+                <span className={iconCircle}><Mail size={14} aria-hidden="true" /></span>{SITE.email}
+              </a>
+            </li>
+          )}
+          {SITE.address && (
+            <li>
+              <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-3 hover:text-gold">
+                <span className={iconCircle}><MapPin size={14} aria-hidden="true" /></span>
+                <span>{SITE.address} <span className="text-xs text-gold">· Get directions</span></span>
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+
       <div className="border-t border-gold/40">
-        <div className="container-x flex flex-col items-center justify-between gap-3 py-4 pb-20 text-xs text-white/80 sm:flex-row sm:pb-4 sm:pr-24">
-          <p className="text-center sm:text-left">© 2026 MIR Education &amp; Immigration Consultants. All Rights Reserved. · mireducationconsultants.com</p>
+        <div className="container-x flex flex-col items-center justify-between gap-2 py-3 pb-20 text-xs text-white/80 sm:flex-row sm:pb-3 sm:pr-24">
+          <p className="text-center sm:whitespace-nowrap sm:text-left">© 2026 MIR Education &amp; Immigration Consultants. All Rights Reserved.</p>
           <motion.button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} whileHover={{ y: -3 }} whileTap={{ scale: 0.95 }}
-            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-gold px-4 font-semibold text-white transition-colors hover:bg-gold hover:text-burgundy">
+            className="inline-flex min-h-9 items-center gap-2 rounded-full border border-gold px-4 font-semibold text-white transition-colors hover:bg-gold hover:text-burgundy">
             Back to top <ArrowUp size={14} aria-hidden="true" />
           </motion.button>
         </div>

@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@emailjs/browser": "^5.0.3",
     "framer-motion": "^14.13.0",
     "lucide-react": "^1.72.0",
     "react": "^19.3.1",
