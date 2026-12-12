@@ -1,9 +1,10 @@
-// Entries with `sample: true` show ONLY in development, never on the live site.
+// Entries with `sample: true` are examples and show a small "Sample" label on the card.
 // Real reviews: add them WITHOUT `sample: true`, then delete the samples.
+// (The old development-only filter is removed, so everything below shows on the live site too.)
 const ALL = [
   // ---- Real reviews go here ----
 
-  // ---- Samples (dev only) ----
+  // ---- Samples ----
   {
     sample: true,
     name: 'Ayesha Malik',
@@ -33,4 +34,4 @@ const ALL = [
   },
 ]
 
-export const TESTIMONIALS = ALL.filter((t) => !t.sample || import.meta.env.DEV)
+export const TESTIMONIALS = ALL

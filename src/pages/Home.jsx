@@ -207,9 +207,14 @@ export default function Home() {
             eyebrow="Our Services"
             title="How We Help You Achieve Your Dreams"
           />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="flex flex-wrap justify-center gap-6">
             {SERVICES.map((s, i) => (
-              <ServiceCard key={s.slug} s={s} delay={i * 0.08} />
+              <div
+                key={s.slug}
+                className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]"
+              >
+                <ServiceCard s={s} delay={i * 0.08} />
+              </div>
             ))}
           </div>
         </div>
