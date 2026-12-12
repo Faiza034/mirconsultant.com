@@ -24,13 +24,13 @@ import FAQ from "../components/FAQ";
 import CtaBanner from "../components/CtaBanner";
 import HowItWorks from "../components/HowItWorks";
 import ContactForm from "../components/ContactForm";
+import CardSlider from "../components/CardSlider";
+import Marquee from "../components/Marquee";
 import { DESTINATIONS } from "../data/destinations";
 import { SERVICES } from "../data/services";
 import { TESTIMONIALS } from "../data/testimonials";
 import { OPPORTUNITIES } from "../data/opportunities";
-import { IMAGES } from "../data/site";
-import Marquee from "../components/Marquee";
-import {  SITE, telHref } from "../data/site";
+import { IMAGES, SITE, telHref } from "../data/site";
 
 const WHY = [
   {
@@ -122,7 +122,7 @@ export default function Home() {
                 aria-hidden="true"
               />
               <SmartImage
-                src={IMAGES.about}
+                src="/images/aboutmir.jpeg"
                 alt="Students studying together"
                 label="Student guidance"
                 className="relative aspect-4/3 w-full rounded-2xl shadow-lg"
@@ -180,6 +180,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Study destinations: slider (4 cards visible, move for the rest) */}
       <section className="section bg-white" aria-labelledby="dest-h">
         <div className="container-x">
           <SectionHeading
@@ -190,11 +191,13 @@ export default function Home() {
           <h2 id="dest-h" className="sr-only">
             Study destinations
           </h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <CardSlider label="Study destinations">
             {DESTINATIONS.map((d, i) => (
-              <DestinationCard key={d.slug} d={d} delay={i * 0.08} />
+              <div key={d.slug} className="h-full *:h-full">
+                <DestinationCard d={d} delay={Math.min(i, 3) * 0.08} />
+              </div>
             ))}
-          </div>
+          </CardSlider>
         </div>
       </section>
 
@@ -254,7 +257,11 @@ export default function Home() {
         aria-label="Featured study opportunities"
       >
         <div className="container-x">
-         <SectionHeading eyebrow="Opportunities" title="Explore Your Opportunities" desc="Find the right program, in the right country, for the future you want." />
+          <SectionHeading
+            eyebrow="Opportunities"
+            title="Explore Your Opportunities"
+            desc="Find the right program, in the right country, for the future you want."
+          />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {OPPORTUNITIES.map((o, i) => (
               <Reveal
@@ -290,7 +297,6 @@ export default function Home() {
           <SectionHeading
             eyebrow="Testimonials"
             title="What Students Say About Their Experience"
-            
           />
           <div className="grid gap-6 md:grid-cols-3">
             {TESTIMONIALS.map((t, i) => (

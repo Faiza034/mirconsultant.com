@@ -30,8 +30,8 @@ export const telHref = (p) => `tel:+92${p.replace(/\s/g, "").slice(1)}`;
 export const NAV = [
   { label: "Home", to: "/" },
   { label: "About Us", to: "/about" },
-  { label: "Our Services", to: "/services", menu: "services",dropdown: true },
-  { label: "Universities", to: "/universities" },
+  { label: "Our Services", menu: "services",dropdown: true },
+ { label: 'Study Destinations', to: '/destinations' },
   { label: "Blog", to: "/blog" },
   { label: "Contact Us", to: "/contact" },
 ];

@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import Logo from './Logo'
+import { useInquiry } from './InquiryModal'
 import { DESTINATIONS } from '../data/destinations'
-import { SERVICES } from '../data/services'
-import { Phone, Globe, Mail, MapPin, ArrowUp, ChevronRight, Plane } from 'lucide-react'
+import { Phone, PhoneCall, Globe, Mail, MapPin, ArrowUp, ChevronRight, Plane, MessageCircle, BookOpen } from 'lucide-react'
 import { SITE, MAPS_URL, telHref } from '../data/site'
 
 const P = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }
@@ -15,7 +15,7 @@ const SOCIALS = {
   youtube: { label: 'YouTube', icon: <svg {...P}><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49 49 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49 49 0 0 1-16.2 0A2 2 0 0 1 2.5 17z" /><path d="m10 15 5-3-5-3z" /></svg> },
 }
 const ALWAYS_SHOWN = ['instagram', 'facebook', 'linkedin']
-const QUICK = [['Home', '/'], ['About Us', '/about'], ['Universities', '/universities'], ['Blog', '/blog'], ['Contact Us', '/contact']]
+const QUICK = [['Home', '/'], ['About Us', '/about'], ['Our Services', '/services'], ['Blog', '/blog'], ['Contact Us', '/contact']]
 const WEBSITE = 'mireducationconsultants.com'
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } }
@@ -65,8 +65,10 @@ function SocialButton({ k, url, i, reduce }) {
 
 export default function Footer() {
   const reduce = useReducedMotion()
+  const { open } = useInquiry()
   // Instagram, Facebook and LinkedIn always show. Without a URL in src/data/site.js the button is inactive (not clickable).
   const socials = ALWAYS_SHOWN.concat(Object.keys(SITE.socials).filter((k) => !ALWAYS_SHOWN.includes(k) && SITE.socials[k])).filter((k) => SOCIALS[k]).map((k) => [k, SITE.socials[k]])
+  const waLink = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(SITE.whatsappMessage || '')}`
   return (
     <footer className="relative isolate overflow-hidden bg-burgundy text-white">
       {/* Gold line that draws in + slow floating decorative rings */}
@@ -93,7 +95,7 @@ export default function Footer() {
         )}
       </div>
 
-      <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }} className="container-x grid gap-8 py-8 sm:grid-cols-2 lg:grid-cols-4">
+      <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }} className="container-x grid gap-8 py-8 sm:grid-cols-2 lg:grid-cols-[1.1fr_0.8fr_1.3fr_1fr]">
         <motion.div variants={col}>
           <Logo light />
           <p className="mt-3 text-sm leading-relaxed text-white/80">Personalized guidance on international study options, admissions and applications.</p>
@@ -114,13 +116,26 @@ export default function Footer() {
 
         <motion.nav variants={col} aria-label="Study destinations">
           <h2 className={heading}>Study Destinations</h2>
-          <ul className="space-y-2">{DESTINATIONS.map((d) => <li key={d.slug}><FooterLink to={`/destinations/${d.slug}`}>{d.name}</FooterLink></li>)}</ul>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-2">{DESTINATIONS.map((d) => <li key={d.slug}><FooterLink to={`/destinations/${d.slug}`}>{d.name}</FooterLink></li>)}</ul>
         </motion.nav>
 
-        <motion.nav variants={col} aria-label="Our services">
-          <h2 className={heading}>Our Services</h2>
-          <ul className="space-y-2">{SERVICES.map((s) => <li key={s.slug}><FooterLink to={`/services/${s.slug}`}>{s.title}</FooterLink></li>)}</ul>
-        </motion.nav>
+        {/* Free consultation card (replaces the old Our Services list) */}
+        <motion.div variants={col}>
+          <h2 className={heading}>Free Consultation</h2>
+          <div className="rounded-2xl border border-gold/50 bg-white/5 p-5">
+            <p className="text-sm leading-relaxed text-white/85">Not sure where to start? Talk to our team about your study options.</p>
+            <button type="button" onClick={open} className="btn-gold mt-4 w-full border border-primary/20">
+              <PhoneCall size={16} aria-hidden="true" />Request a Call Back
+            </button>
+            <a href={waLink} target="_blank" rel="noopener noreferrer"
+              className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-gold px-4 text-sm font-semibold text-white transition-colors hover:bg-gold hover:text-burgundy">
+              <MessageCircle size={16} aria-hidden="true" />Chat on WhatsApp
+            </a>
+          </div>
+          <Link to="/blog" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gold transition-transform hover:translate-x-1">
+            <BookOpen size={16} aria-hidden="true" />Read Our Blog<ChevronRight size={14} aria-hidden="true" />
+          </Link>
+        </motion.div>
       </motion.div>
 
       {/* Contact details: all in ONE line */}
