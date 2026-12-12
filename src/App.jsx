@@ -9,13 +9,13 @@ import TopBar from './components/TopBar'
 
 const About = lazy(() => import('./pages/About'))
 const Destinations = lazy(() => import('./pages/Destinations'))
+const ServiceDetails = lazy(() => import('./pages/ServiceDetails'))
 const DestinationDetails = lazy(() => import('./pages/DestinationDetails'))
 const Services = lazy(() => import('./pages/Services'))
 const Universities = lazy(() => import('./pages/Universities'))
 const Blog = lazy(() => import('./pages/Blog'))
 const Contact = lazy(() => import('./pages/Contact'))
 const NotFound = lazy(() => import('./pages/NotFound'))
-const ServiceDetails = lazy(() => import('./pages/ServiceDetails'))
 
 export default function App() {
   return (
@@ -25,14 +25,14 @@ export default function App() {
       <TopBar />
       <Navbar />
       <main id="main" className="min-h-[60vh]">
-        <Suspense fallback={<div className="py-32 text-center text-sm">Loading…</div>}>
+        <Suspense fallback={<div className="flex min-h-[40vh] items-center justify-center text-sm text-olive" role="status">Loading…</div>}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/destinations" element={<Destinations />} />
             <Route path="/destinations/:slug" element={<DestinationDetails />} />
             <Route path="/services" element={<Services />} />
-           <Route path="/services/:slug" element={<ServiceDetails />} />
+            <Route path="/services/:slug" element={<ServiceDetails />} />
             <Route path="/universities" element={<Universities />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/contact" element={<Contact />} />

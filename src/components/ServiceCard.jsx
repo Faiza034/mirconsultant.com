@@ -1,29 +1,46 @@
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
+import Reveal from './Reveal'
 
 export default function ServiceCard({ s, delay = 0 }) {
-  const Icon = s.icon;
+  const Icon = s.icon
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.5, delay }}
-      whileHover={{ y: -6 }}
-      className="card group flex h-full flex-col p-7 transition-shadow hover:shadow-xl"
-    >
-      <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-gold bg-ivory text-olive">
-        <Icon size={26} aria-hidden="true" />
-      </span>
-      <h3 className="text-xl">{s.title}</h3>
-      <p className="mt-3 flex-1 text-sm leading-relaxed">{s.desc}</p>
+    <Reveal delay={delay} className="h-full">
       <Link
         to={`/services/${s.slug}`}
-        className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary"
+        className="group relative flex h-full flex-col items-center overflow-hidden rounded-3xl border border-gold/40 bg-white p-8 text-center shadow-sm transition duration-300 hover:-translate-y-2 hover:border-gold hover:shadow-2xl focus-visible:-translate-y-2 focus-visible:border-gold focus-visible:shadow-2xl"
       >
-        Read More <ArrowRight size={16} aria-hidden="true" />
+        {/* Gold bar that opens from the centre on hover */}
+        <span
+          className="absolute inset-x-0 top-0 h-1.5 origin-center scale-x-0 bg-linear-to-r from-gold via-burgundy to-gold transition-transform duration-500 group-hover:scale-x-100 group-focus-visible:scale-x-100"
+          aria-hidden="true"
+        />
+        {/* Soft glow behind the icon */}
+        <span
+          className="pointer-events-none absolute -top-10 left-1/2 h-32 w-32 -translate-x-1/2 rounded-full bg-gold/15 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+          aria-hidden="true"
+        />
+
+        <span className="relative mb-5 flex h-20 w-20 items-center justify-center rounded-full border border-gold bg-ivory text-olive shadow-inner transition-colors duration-300 group-hover:bg-primary group-hover:text-gold">
+          <Icon size={34} aria-hidden="true" />
+        </span>
+
+        <h3 className="text-2xl">{s.title}</h3>
+        <span
+          className="my-3 h-0.5 w-10 bg-gold transition-all duration-300 group-hover:w-16"
+          aria-hidden="true"
+        />
+        <p className="flex-1 text-sm leading-relaxed">{s.desc}</p>
+
+        <span className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-primary/30 px-5 text-sm font-semibold text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+          Read More
+          <ArrowRight
+            size={16}
+            className="transition-transform duration-300 group-hover:translate-x-1"
+            aria-hidden="true"
+          />
+        </span>
       </Link>
-    </motion.article>
-  );
+    </Reveal>
+  )
 }
