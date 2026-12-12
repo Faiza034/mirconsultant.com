@@ -26,7 +26,6 @@ export default function Services() {
               </Reveal>
             )
           })}
-          <p className="text-center text-xs">Admission and visa decisions are made by universities and government authorities. MIR provides guidance only and cannot guarantee outcomes.</p>
         </div>
       </section>
       <CtaBanner />

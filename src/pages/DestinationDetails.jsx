@@ -19,14 +19,13 @@ export default function DestinationDetails() {
       <section className="section">
         <div className="container-x grid gap-10 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
-            <SmartImage src={d.image} alt={`${d.name} destination`} label={d.name} className="aspect-[16/9] w-full rounded-2xl shadow-lg" />
+            <SmartImage src={d.image} alt={`${d.name} destination`} label={d.name} className="aspect-video w-full rounded-2xl shadow-lg" />
             {blocks.map(([t, items], i) => (
               <Reveal key={t} delay={i * 0.04} className="card p-6">
                 <h2 className="text-xl">{t}</h2>
                 <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm marker:text-gold">{items.map((x) => <li key={x}>{x}</li>)}</ul>
               </Reveal>
             ))}
-            <p className="text-xs">General information only. Requirements vary by university, program and applicant circumstances and change over time — confirm with official sources before applying.</p>
           </div>
           <aside className="h-fit space-y-4 lg:sticky lg:top-28">
             <div className="card p-6">

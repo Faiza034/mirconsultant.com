@@ -7,7 +7,7 @@ export default function DestinationCard({ d, delay = 0 }) {
   return (
     <motion.article initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.5, delay }}
       whileHover={{ y: -6 }} className="card group flex h-full flex-col overflow-hidden transition-shadow hover:shadow-xl">
-      <div className="aspect-[4/3] overflow-hidden">
+      <div className="aspect-4/3 overflow-hidden">
         <SmartImage src={d.image} alt={`${d.name} study destination`} label={d.name} className="h-full w-full transition-transform duration-500 group-hover:scale-105" />
       </div>
       <div className="flex flex-1 flex-col p-6">
